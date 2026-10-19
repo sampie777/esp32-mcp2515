@@ -95,6 +95,8 @@ uint8_t MCP2515::readRegister(const REGISTER reg) {
 void MCP2515::readRegisters(const REGISTER reg, uint8_t values[], const uint8_t n) {
     uint8_t rx_data[n + 2];
     uint8_t tx_data[n + 2];
+    memset(rx_data, 0, n + 2);
+    memset(tx_data, 0, n + 2);
 
     tx_data[0] = INSTRUCTION_READ;
     tx_data[1] = reg;
@@ -105,10 +107,11 @@ void MCP2515::readRegisters(const REGISTER reg, uint8_t values[], const uint8_t 
     trans.rx_buffer = rx_data;
     trans.tx_buffer = tx_data;
 
-
     esp_err_t result = spi_device_transmit(*spi, &trans);
     if (result != ESP_OK) {
         printf("spi_device_transmit failed: 0x%03x %s\n", result, esp_err_to_name(result));
+        memset(values, 0, n);
+        return;
     }
 
     for (uint8_t i = 0; i < n; i++) {
