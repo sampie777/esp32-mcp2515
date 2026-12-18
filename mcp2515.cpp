@@ -697,6 +697,8 @@ MCP2515::ERROR MCP2515::readMessage(const RXBn rxbn, struct can_frame *frame) {
 
     uint8_t dlc = (tbufdata[MCP_DLC] & DLC_MASK);
     if (dlc > CAN_MAX_DLEN) {
+        printf("MCP2515 invalid DLC=%u (SIDH=%02x SIDL=%02x EID8=%02x EID0=%02x DLC=%02x)\n",
+               dlc, tbufdata[0], tbufdata[1], tbufdata[2], tbufdata[3], tbufdata[4]);
         return ERROR_FAIL;
     }
 
