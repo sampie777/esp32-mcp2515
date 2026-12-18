@@ -5,6 +5,11 @@
 
 #include "can.h"
 
+// Set to 1 temporarily to re-read RXBnSIDH..DLC and log CANINTF/REC on invalid DLC.
+#ifndef MCP2515_DEBUG_INVALID_DLC
+#define MCP2515_DEBUG_INVALID_DLC 0
+#endif
+
 /*
  *  Speed 8M
  */
@@ -283,6 +288,7 @@ private:
     static const uint8_t CNF3_SOF = 0x80;
 
     static const uint8_t TXB_EXIDE_MASK = 0x08;
+    static const uint8_t SRR_MASK = 0x10;
     static const uint8_t DLC_MASK = 0x0F;
     static const uint8_t RTR_MASK = 0x40;
 
@@ -321,10 +327,10 @@ private:
     };
 
     static const uint8_t EFLG_ERRORMASK = EFLG_RX1OVR
-        | EFLG_RX0OVR
-        | EFLG_TXBO
-        | EFLG_TXEP
-        | EFLG_RXEP;
+                                          | EFLG_RX0OVR
+                                          | EFLG_TXBO
+                                          | EFLG_TXEP
+                                          | EFLG_RXEP;
 
     enum /*class*/ INSTRUCTION : uint8_t {
         INSTRUCTION_WRITE = 0x02,
@@ -484,6 +490,7 @@ public:
     void clearTXInterrupts();
     uint8_t getStatus();
     void clearRXnOVR();
+    void flushRX();
     void clearMERR();
     void clearERRIF();
 };

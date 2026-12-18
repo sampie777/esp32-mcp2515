@@ -41,7 +41,7 @@ MCP2515::ERROR MCP2515::reset() {
     setRegister(MCP_RXB0CTRL, 0);
     setRegister(MCP_RXB1CTRL, 0);
 
-    setRegister(MCP_CANINTE, CANINTF_RX0IF | CANINTF_RX1IF | CANINTF_ERRIF | CANINTF_MERRF);
+    setRegister(MCP_CANINTE, CANINTF_RX0IF | CANINTF_RX1IF);
 
     // receives all valid messages using either Standard or Extended Identifiers that
     // meet filter criteria. RXF0 is applied for RXB0, RXF1 is applied for RXB1
@@ -226,7 +226,6 @@ MCP2515::ERROR MCP2515::setMode(const CANCTRL_REQOP_MODE mode) {
     }
 
     return modeMatch ? ERROR_OK : ERROR_FAIL;
-
 }
 
 uint8_t MCP2515::getMode() {
@@ -248,85 +247,85 @@ MCP2515::ERROR MCP2515::setBitrate(const CAN_SPEED canSpeed, CAN_CLOCK canClock)
     switch (canClock) {
         case (MCP_8MHZ):
             switch (canSpeed) {
-                case (CAN_5KBPS):                                               //   5KBPS
+                case (CAN_5KBPS): //   5KBPS
                     cfg1 = MCP_8MHz_5kBPS_CFG1;
                     cfg2 = MCP_8MHz_5kBPS_CFG2;
                     cfg3 = MCP_8MHz_5kBPS_CFG3;
                     break;
 
-                case (CAN_10KBPS):                                              //  10KBPS
+                case (CAN_10KBPS): //  10KBPS
                     cfg1 = MCP_8MHz_10kBPS_CFG1;
                     cfg2 = MCP_8MHz_10kBPS_CFG2;
                     cfg3 = MCP_8MHz_10kBPS_CFG3;
                     break;
 
-                case (CAN_20KBPS):                                              //  20KBPS
+                case (CAN_20KBPS): //  20KBPS
                     cfg1 = MCP_8MHz_20kBPS_CFG1;
                     cfg2 = MCP_8MHz_20kBPS_CFG2;
                     cfg3 = MCP_8MHz_20kBPS_CFG3;
                     break;
 
-                case (CAN_31K25BPS):                                            //  31.25KBPS
+                case (CAN_31K25BPS): //  31.25KBPS
                     cfg1 = MCP_8MHz_31k25BPS_CFG1;
                     cfg2 = MCP_8MHz_31k25BPS_CFG2;
                     cfg3 = MCP_8MHz_31k25BPS_CFG3;
                     break;
 
-                case (CAN_33KBPS):                                              //  33.333KBPS
+                case (CAN_33KBPS): //  33.333KBPS
                     cfg1 = MCP_8MHz_33k3BPS_CFG1;
                     cfg2 = MCP_8MHz_33k3BPS_CFG2;
                     cfg3 = MCP_8MHz_33k3BPS_CFG3;
                     break;
 
-                case (CAN_40KBPS):                                              //  40Kbps
+                case (CAN_40KBPS): //  40Kbps
                     cfg1 = MCP_8MHz_40kBPS_CFG1;
                     cfg2 = MCP_8MHz_40kBPS_CFG2;
                     cfg3 = MCP_8MHz_40kBPS_CFG3;
                     break;
 
-                case (CAN_50KBPS):                                              //  50Kbps
+                case (CAN_50KBPS): //  50Kbps
                     cfg1 = MCP_8MHz_50kBPS_CFG1;
                     cfg2 = MCP_8MHz_50kBPS_CFG2;
                     cfg3 = MCP_8MHz_50kBPS_CFG3;
                     break;
 
-                case (CAN_80KBPS):                                              //  80Kbps
+                case (CAN_80KBPS): //  80Kbps
                     cfg1 = MCP_8MHz_80kBPS_CFG1;
                     cfg2 = MCP_8MHz_80kBPS_CFG2;
                     cfg3 = MCP_8MHz_80kBPS_CFG3;
                     break;
 
-                case (CAN_100KBPS):                                             // 100Kbps
+                case (CAN_100KBPS): // 100Kbps
                     cfg1 = MCP_8MHz_100kBPS_CFG1;
                     cfg2 = MCP_8MHz_100kBPS_CFG2;
                     cfg3 = MCP_8MHz_100kBPS_CFG3;
                     break;
 
-                case (CAN_125KBPS):                                             // 125Kbps
+                case (CAN_125KBPS): // 125Kbps
                     cfg1 = MCP_8MHz_125kBPS_CFG1;
                     cfg2 = MCP_8MHz_125kBPS_CFG2;
                     cfg3 = MCP_8MHz_125kBPS_CFG3;
                     break;
 
-                case (CAN_200KBPS):                                             // 200Kbps
+                case (CAN_200KBPS): // 200Kbps
                     cfg1 = MCP_8MHz_200kBPS_CFG1;
                     cfg2 = MCP_8MHz_200kBPS_CFG2;
                     cfg3 = MCP_8MHz_200kBPS_CFG3;
                     break;
 
-                case (CAN_250KBPS):                                             // 250Kbps
+                case (CAN_250KBPS): // 250Kbps
                     cfg1 = MCP_8MHz_250kBPS_CFG1;
                     cfg2 = MCP_8MHz_250kBPS_CFG2;
                     cfg3 = MCP_8MHz_250kBPS_CFG3;
                     break;
 
-                case (CAN_500KBPS):                                             // 500Kbps
+                case (CAN_500KBPS): // 500Kbps
                     cfg1 = MCP_8MHz_500kBPS_CFG1;
                     cfg2 = MCP_8MHz_500kBPS_CFG2;
                     cfg3 = MCP_8MHz_500kBPS_CFG3;
                     break;
 
-                case (CAN_1000KBPS):                                            //   1Mbps
+                case (CAN_1000KBPS): //   1Mbps
                     cfg1 = MCP_8MHz_1000kBPS_CFG1;
                     cfg2 = MCP_8MHz_1000kBPS_CFG2;
                     cfg3 = MCP_8MHz_1000kBPS_CFG3;
@@ -340,85 +339,85 @@ MCP2515::ERROR MCP2515::setBitrate(const CAN_SPEED canSpeed, CAN_CLOCK canClock)
 
         case (MCP_16MHZ):
             switch (canSpeed) {
-                case (CAN_5KBPS):                                               //   5Kbps
+                case (CAN_5KBPS): //   5Kbps
                     cfg1 = MCP_16MHz_5kBPS_CFG1;
                     cfg2 = MCP_16MHz_5kBPS_CFG2;
                     cfg3 = MCP_16MHz_5kBPS_CFG3;
                     break;
 
-                case (CAN_10KBPS):                                              //  10Kbps
+                case (CAN_10KBPS): //  10Kbps
                     cfg1 = MCP_16MHz_10kBPS_CFG1;
                     cfg2 = MCP_16MHz_10kBPS_CFG2;
                     cfg3 = MCP_16MHz_10kBPS_CFG3;
                     break;
 
-                case (CAN_20KBPS):                                              //  20Kbps
+                case (CAN_20KBPS): //  20Kbps
                     cfg1 = MCP_16MHz_20kBPS_CFG1;
                     cfg2 = MCP_16MHz_20kBPS_CFG2;
                     cfg3 = MCP_16MHz_20kBPS_CFG3;
                     break;
 
-                case (CAN_33KBPS):                                              //  33.333Kbps
+                case (CAN_33KBPS): //  33.333Kbps
                     cfg1 = MCP_16MHz_33k3BPS_CFG1;
                     cfg2 = MCP_16MHz_33k3BPS_CFG2;
                     cfg3 = MCP_16MHz_33k3BPS_CFG3;
                     break;
 
-                case (CAN_40KBPS):                                              //  40Kbps
+                case (CAN_40KBPS): //  40Kbps
                     cfg1 = MCP_16MHz_40kBPS_CFG1;
                     cfg2 = MCP_16MHz_40kBPS_CFG2;
                     cfg3 = MCP_16MHz_40kBPS_CFG3;
                     break;
 
-                case (CAN_50KBPS):                                              //  50Kbps
+                case (CAN_50KBPS): //  50Kbps
                     cfg1 = MCP_16MHz_50kBPS_CFG1;
                     cfg2 = MCP_16MHz_50kBPS_CFG2;
                     cfg3 = MCP_16MHz_50kBPS_CFG3;
                     break;
 
-                case (CAN_80KBPS):                                              //  80Kbps
+                case (CAN_80KBPS): //  80Kbps
                     cfg1 = MCP_16MHz_80kBPS_CFG1;
                     cfg2 = MCP_16MHz_80kBPS_CFG2;
                     cfg3 = MCP_16MHz_80kBPS_CFG3;
                     break;
 
-                case (CAN_83K3BPS):                                             //  83.333Kbps
+                case (CAN_83K3BPS): //  83.333Kbps
                     cfg1 = MCP_16MHz_83k3BPS_CFG1;
                     cfg2 = MCP_16MHz_83k3BPS_CFG2;
                     cfg3 = MCP_16MHz_83k3BPS_CFG3;
                     break;
 
-                case (CAN_100KBPS):                                             // 100Kbps
+                case (CAN_100KBPS): // 100Kbps
                     cfg1 = MCP_16MHz_100kBPS_CFG1;
                     cfg2 = MCP_16MHz_100kBPS_CFG2;
                     cfg3 = MCP_16MHz_100kBPS_CFG3;
                     break;
 
-                case (CAN_125KBPS):                                             // 125Kbps
+                case (CAN_125KBPS): // 125Kbps
                     cfg1 = MCP_16MHz_125kBPS_CFG1;
                     cfg2 = MCP_16MHz_125kBPS_CFG2;
                     cfg3 = MCP_16MHz_125kBPS_CFG3;
                     break;
 
-                case (CAN_200KBPS):                                             // 200Kbps
+                case (CAN_200KBPS): // 200Kbps
                     cfg1 = MCP_16MHz_200kBPS_CFG1;
                     cfg2 = MCP_16MHz_200kBPS_CFG2;
                     cfg3 = MCP_16MHz_200kBPS_CFG3;
                     break;
 
-                case (CAN_250KBPS):                                             // 250Kbps
+                case (CAN_250KBPS): // 250Kbps
                     cfg1 = MCP_16MHz_250kBPS_CFG1;
                     cfg2 = MCP_16MHz_250kBPS_CFG2;
                     cfg3 = MCP_16MHz_250kBPS_CFG3;
                     break;
 
-                case (CAN_500KBPS):                                             // 500Kbps
+                case (CAN_500KBPS): // 500Kbps
                     cfg1 = MCP_16MHz_500kBPS_CFG1;
                     cfg2 = MCP_16MHz_500kBPS_CFG2;
                     cfg3 = MCP_16MHz_500kBPS_CFG3;
                     break;
 
-                case (CAN_1000KBPS):                                            //   1Mbps
+                case (CAN_1000KBPS): //   1Mbps
                     cfg1 = MCP_16MHz_1000kBPS_CFG1;
                     cfg2 = MCP_16MHz_1000kBPS_CFG2;
                     cfg3 = MCP_16MHz_1000kBPS_CFG3;
@@ -432,67 +431,67 @@ MCP2515::ERROR MCP2515::setBitrate(const CAN_SPEED canSpeed, CAN_CLOCK canClock)
 
         case (MCP_20MHZ):
             switch (canSpeed) {
-                case (CAN_33KBPS):                                              //  33.333Kbps
+                case (CAN_33KBPS): //  33.333Kbps
                     cfg1 = MCP_20MHz_33k3BPS_CFG1;
                     cfg2 = MCP_20MHz_33k3BPS_CFG2;
                     cfg3 = MCP_20MHz_33k3BPS_CFG3;
                     break;
 
-                case (CAN_40KBPS):                                              //  40Kbps
+                case (CAN_40KBPS): //  40Kbps
                     cfg1 = MCP_20MHz_40kBPS_CFG1;
                     cfg2 = MCP_20MHz_40kBPS_CFG2;
                     cfg3 = MCP_20MHz_40kBPS_CFG3;
                     break;
 
-                case (CAN_50KBPS):                                              //  50Kbps
+                case (CAN_50KBPS): //  50Kbps
                     cfg1 = MCP_20MHz_50kBPS_CFG1;
                     cfg2 = MCP_20MHz_50kBPS_CFG2;
                     cfg3 = MCP_20MHz_50kBPS_CFG3;
                     break;
 
-                case (CAN_80KBPS):                                              //  80Kbps
+                case (CAN_80KBPS): //  80Kbps
                     cfg1 = MCP_20MHz_80kBPS_CFG1;
                     cfg2 = MCP_20MHz_80kBPS_CFG2;
                     cfg3 = MCP_20MHz_80kBPS_CFG3;
                     break;
 
-                case (CAN_83K3BPS):                                             //  83.333Kbps
+                case (CAN_83K3BPS): //  83.333Kbps
                     cfg1 = MCP_20MHz_83k3BPS_CFG1;
                     cfg2 = MCP_20MHz_83k3BPS_CFG2;
                     cfg3 = MCP_20MHz_83k3BPS_CFG3;
                     break;
 
-                case (CAN_100KBPS):                                             // 100Kbps
+                case (CAN_100KBPS): // 100Kbps
                     cfg1 = MCP_20MHz_100kBPS_CFG1;
                     cfg2 = MCP_20MHz_100kBPS_CFG2;
                     cfg3 = MCP_20MHz_100kBPS_CFG3;
                     break;
 
-                case (CAN_125KBPS):                                             // 125Kbps
+                case (CAN_125KBPS): // 125Kbps
                     cfg1 = MCP_20MHz_125kBPS_CFG1;
                     cfg2 = MCP_20MHz_125kBPS_CFG2;
                     cfg3 = MCP_20MHz_125kBPS_CFG3;
                     break;
 
-                case (CAN_200KBPS):                                             // 200Kbps
+                case (CAN_200KBPS): // 200Kbps
                     cfg1 = MCP_20MHz_200kBPS_CFG1;
                     cfg2 = MCP_20MHz_200kBPS_CFG2;
                     cfg3 = MCP_20MHz_200kBPS_CFG3;
                     break;
 
-                case (CAN_250KBPS):                                             // 250Kbps
+                case (CAN_250KBPS): // 250Kbps
                     cfg1 = MCP_20MHz_250kBPS_CFG1;
                     cfg2 = MCP_20MHz_250kBPS_CFG2;
                     cfg3 = MCP_20MHz_250kBPS_CFG3;
                     break;
 
-                case (CAN_500KBPS):                                             // 500Kbps
+                case (CAN_500KBPS): // 500Kbps
                     cfg1 = MCP_20MHz_500kBPS_CFG1;
                     cfg2 = MCP_20MHz_500kBPS_CFG2;
                     cfg3 = MCP_20MHz_500kBPS_CFG3;
                     break;
 
-                case (CAN_1000KBPS):                                            //   1Mbps
+                case (CAN_1000KBPS): //   1Mbps
                     cfg1 = MCP_20MHz_1000kBPS_CFG1;
                     cfg2 = MCP_20MHz_1000kBPS_CFG2;
                     cfg3 = MCP_20MHz_1000kBPS_CFG3;
@@ -681,38 +680,83 @@ MCP2515::ERROR MCP2515::sendMessage(const struct can_frame *frame) {
 
 MCP2515::ERROR MCP2515::readMessage(const RXBn rxbn, struct can_frame *frame) {
     const struct RXBn_REGS *rxb = &RXB[rxbn];
+    uint8_t tbufdata[13] = {};
 
-    uint8_t tbufdata[5];
-
+#if MCP2515_DEBUG_INVALID_DLC
     readRegisters(rxb->SIDH, tbufdata, 5);
 
-    uint32_t id = (tbufdata[MCP_SIDH] << 3) + (tbufdata[MCP_SIDL] >> 5);
+    uint8_t dlc = (tbufdata[MCP_DLC] & DLC_MASK);
+    if (dlc > CAN_MAX_DLEN) {
+        uint8_t retry[5] = {};
+        readRegisters(rxb->SIDH, retry, 5);
+        uint8_t canintf = readRegister(MCP_CANINTF);
+        uint8_t rec = readRegister(MCP_REC);
+        printf("MCP2515 invalid DLC=%u "
+               "(SIDH=%02x SIDL=%02x EID8=%02x EID0=%02x DLC=%02x | "
+               "retry=%02x %02x %02x %02x %02x CANINTF=%02x REC=%u)\n",
+               dlc,
+               tbufdata[0], tbufdata[1], tbufdata[2], tbufdata[3], tbufdata[4],
+               retry[0], retry[1], retry[2], retry[3], retry[4],
+               canintf, rec);
+        modifyRegister(MCP_CANINTF, rxb->CANINTF_RXnIF, 0);
+        return ERROR_FAIL;
+    }
 
-    if ((tbufdata[MCP_SIDL] & TXB_EXIDE_MASK) == TXB_EXIDE_MASK) {
+    if (dlc > 0) {
+        readRegisters(rxb->DATA, &tbufdata[MCP_DATA], dlc);
+    }
+    modifyRegister(MCP_CANINTF, rxb->CANINTF_RXnIF, 0);
+#else
+    // Single transaction: READ RX BUFFER clocks out SIDH..D7 (13 bytes) and
+    // auto-clears RXnIF when CS rises (DS20001801J Section 12.4, Figure 12-3).
+    uint8_t tx_data[14] = {};
+    uint8_t rx_data[14] = {};
+    tx_data[0] = (rxbn == RXB0) ? INSTRUCTION_READ_RX0 : INSTRUCTION_READ_RX1;
+
+    spi_transaction_t trans = {};
+    trans.length = sizeof(tx_data) * 8;
+    trans.tx_buffer = tx_data;
+    trans.rx_buffer = rx_data;
+
+    esp_err_t result = spi_device_transmit(*spi, &trans);
+    if (result != ESP_OK) {
+        printf("spi_device_transmit failed: 0x%03x %s\n", result, esp_err_to_name(result));
+        return ERROR_FAIL;
+    }
+
+    memcpy(tbufdata, &rx_data[1], sizeof(tbufdata));
+
+    uint8_t dlc = (tbufdata[MCP_DLC] & DLC_MASK);
+    if (dlc > CAN_MAX_DLEN) {
+        return ERROR_FAIL;
+    }
+#endif
+
+    uint32_t id = (tbufdata[MCP_SIDH] << 3) + (tbufdata[MCP_SIDL] >> 5);
+    bool ext = (tbufdata[MCP_SIDL] & TXB_EXIDE_MASK) == TXB_EXIDE_MASK;
+
+    if (ext) {
         id = (id << 2) + (tbufdata[MCP_SIDL] & 0x03);
         id = (id << 8) + tbufdata[MCP_EID8];
         id = (id << 8) + tbufdata[MCP_EID0];
         id |= CAN_EFF_FLAG;
     }
 
-    uint8_t dlc = (tbufdata[MCP_DLC] & DLC_MASK);
-    if (dlc > CAN_MAX_DLEN) {
-        printf("MCP2515 invalid DLC=%u (SIDH=%02x SIDL=%02x EID8=%02x EID0=%02x DLC=%02x)\n",
-               dlc, tbufdata[0], tbufdata[1], tbufdata[2], tbufdata[3], tbufdata[4]);
-        return ERROR_FAIL;
-    }
-
-    uint8_t ctrl = readRegister(rxb->CTRL);
-    if (ctrl & RXBnCTRL_RTR) {
+    // Registers 4-5 & 4-8: SRR (SIDL[4]) carries RTR for standard frames;
+    // DLC[6] carries RTR for extended frames.
+    bool rtr = ext
+                   ? ((tbufdata[MCP_DLC] & RTR_MASK) != 0)
+                   : ((tbufdata[MCP_SIDL] & SRR_MASK) != 0);
+    if (rtr) {
         id |= CAN_RTR_FLAG;
     }
 
     frame->can_id = id;
     frame->can_dlc = dlc;
-
-    readRegisters(rxb->DATA, frame->data, dlc);
-
-    modifyRegister(MCP_CANINTF, rxb->CANINTF_RXnIF, 0);
+    memset(frame->data, 0, CAN_MAX_DLEN);
+    if (dlc > 0) {
+        memcpy(frame->data, &tbufdata[MCP_DATA], dlc);
+    }
 
     return ERROR_OK;
 }
@@ -764,7 +808,7 @@ uint8_t MCP2515::getInterrupts() {
 }
 
 void MCP2515::clearInterrupts() {
-    setRegister(MCP_CANINTF, 0);
+    modifyRegister(MCP_CANINTF, 0xFF, 0);
 }
 
 uint8_t MCP2515::getInterruptMask() {
@@ -779,9 +823,17 @@ void MCP2515::clearRXnOVR() {
     uint8_t eflg = getErrorFlags();
     if (eflg != 0) {
         clearRXnOVRFlags();
-        clearInterrupts();
+        modifyRegister(MCP_CANINTF,
+                       CANINTF_RX0IF | CANINTF_RX1IF | CANINTF_ERRIF | CANINTF_MERRF,
+                       0);
     }
+}
 
+void MCP2515::flushRX() {
+    clearRXnOVRFlags();
+    modifyRegister(MCP_CANINTF,
+                   CANINTF_RX0IF | CANINTF_RX1IF | CANINTF_ERRIF | CANINTF_MERRF,
+                   0);
 }
 
 void MCP2515::clearMERR() {
